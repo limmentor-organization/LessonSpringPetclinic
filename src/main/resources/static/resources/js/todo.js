@@ -82,15 +82,10 @@ $(function() {
 				// 追加した未完了Todoを表示しない
 				if (filter === "completed") {
 					return todo.completed;
-
-
 				}
 
 				return true;
 			})
-
-
-
 			.forEach(todo => {
 
 				const li = $("<li>");
@@ -117,8 +112,6 @@ $(function() {
 				li.append(deleteButton);
 
 				$("#todoList").append(li);
-
-
 			});
 	}
 

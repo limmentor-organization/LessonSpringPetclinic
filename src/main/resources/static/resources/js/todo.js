@@ -138,19 +138,6 @@ $(function() {
 	}
 
 	
-	/* =========================
-	   完了Todo一括削除
-	   ========================= */
-
-	$("#deleteCompletedBtn").on("click", function() {
-
-		// 完了済みTodoを削除
-		todos = todos.filter(todo => !todo.completed);
-
-		render();
-
-	});
-
 
 	/* =========================
 	   Todo一覧の表示切り替え

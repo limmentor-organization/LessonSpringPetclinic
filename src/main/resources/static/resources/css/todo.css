@@ -247,6 +247,7 @@ body.todo-app #todoList li {
 body.todo-app #todoList li input[type="checkbox"] {
     margin-right: 8px;
 }
+
 /* Todoタイトル */
 body.todo-app .todo-title {
 	flex: 1;

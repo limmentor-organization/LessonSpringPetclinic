@@ -82,21 +82,43 @@ $(function() {
 				// 追加した未完了Todoを表示しない
 				if (filter === "completed") {
 					return todo.completed;
+
+
 				}
 
 				return true;
 			})
+
+
+
 			.forEach(todo => {
 
 				const li = $("<li>");
 
+				// Todoタイトル
 				const title = $("<span>")
 					.text(todo.title)
 					.addClass("todo-title");
 
+				// 個別削除ボタン
+				const deleteButton = $("<button>")
+					.text("Delete")
+					.addClass("todo-item-delete")
+					.on("click", function() {
+
+						// 選択したTodoを削除
+						todos = todos.filter(item => item !== todo);
+
+						render();
+
+					});
+
 				li.append(title);
+				li.append(deleteButton);
 
 				$("#todoList").append(li);
+
+
 			});
 	}
 

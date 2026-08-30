@@ -243,10 +243,6 @@ body.todo-app #todoList li {
 
     border-bottom: 1px solid #eee;
 }
-/* Todo完了チェックボックス */
-body.todo-app #todoList li input[type="checkbox"] {
-    margin-right: 8px;
-}
 
 /* Todoタイトル */
 body.todo-app .todo-title {
@@ -280,3 +276,5 @@ body.todo-app .todo-item-delete {
 
     cursor: pointer;
 }
+
+

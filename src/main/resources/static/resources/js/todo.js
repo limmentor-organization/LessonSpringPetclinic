@@ -90,10 +90,26 @@ $(function() {
 
 				const li = $("<li>");
 
+				//Todoステータス変更
+				const checkbox = $("<input>")
+					.attr("type", "checkbox")
+					.prop("checked", todo.completed)
+					.on("change", function() {
+						//チェック状態をTodoステータスに反映
+						todo.completed = $(this).prop("checked");
+
+						render();
+					});
+
 				// Todoタイトル
 				const title = $("<span>")
 					.text(todo.title)
 					.addClass("todo-title");
+					
+					// 完了済みならcompletedクラスを付ける
+					if (todo.completed) {
+						title.addClass("completed");
+					}
 
 				// 個別削除ボタン
 				const deleteButton = $("<button>")
@@ -107,7 +123,7 @@ $(function() {
 						render();
 
 					});
-
+				li.append(checkbox);
 				li.append(title);
 				li.append(deleteButton);
 

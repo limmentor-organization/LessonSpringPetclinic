@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Todo App (jQuery版)</title>
+
+	<!-- Todo画面用CSS -->
+    <link rel="stylesheet" href="/resources/css/todo.css">
+	<!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<!-- Todo画面用JavaScript -->
+    <script src="/resources/js/todo.js"></script>
+</head>
+
+<body class="todo-app">
+
+    <!-- ToDo追加 -->
+    <div class="todo-section">
+        <h2>ADD ITEM</h2>
+
+        <div class="todo-row">
+			<!-- Title入力 -->
+            <div class="todo-col-input">
+                <label class="todo-form-label">Title</label>
+                <input id="titleInput" type="text" class="todo-input">
+				<!-- バリデーションエラーメッセージ -->
+                <div id="errorMsg" class="todo-error"></div>
+            </div>
+			<!-- Todo追加ボタン -->
+            <div class="todo-col-button">
+                <button id="addBtn"
+                        class="todo-button todo-button-add"
+                        disabled>
+                    Add
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TODO一覧関連 -->
+    <div class="todo-section">
+        <h2>TODO</h2>
+
+        <label class="todo-form-label">Status</label>
+		<!-- ステータスフィルタ -->
+        <select id="statusFilter" class="todo-select">
+            <option value="all">All</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="completed">Completed</option>
+        </select>
+		<!-- 完了済みTodo一括削除 -->
+        <button id="deleteCompletedBtn"
+                class="todo-button todo-button-delete">
+            Delete Completed Tasks
+        </button>
+		<!-- Todo一覧表示-->
+        <ul id="todoList"></ul>
+    </div>
+
+</body>
+</html>

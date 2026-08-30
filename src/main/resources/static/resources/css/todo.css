@@ -1,0 +1,282 @@
+@charset "UTF-8";
+
+/* ========================================
+   Todo画面全体
+   ======================================== */
+
+body.todo-app {
+    box-sizing: border-box;
+    width: 940px;
+    min-height: 520px;
+    margin: 0;
+    padding: 70px 0 80px;
+    background-color: #fff;
+    color: #111;
+}
+/* Todo画面内のサイズ計算をborder-boxに統一 */
+body.todo-app *,
+body.todo-app *::before,
+body.todo-app *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   共通レイアウト
+   ======================================== */
+   
+/* ADD ITEM・TODOの表示エリア */
+body.todo-app .todo-section {
+    width: 260px;
+    margin: 0 auto 38px;
+    padding: 0;
+}
+
+
+/* 各エリアの見出し */
+body.todo-app .todo-section h2 {
+    margin: 0 0 14px;
+    padding: 0 0 7px;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.2;
+
+    color: #111;
+
+    border-bottom: 2px solid #333;
+}
+
+
+/* ========================================
+   Todo追加
+   ======================================== */
+/* Title入力・Addボタンの表示エリア */
+body.todo-app .todo-row {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+/* Title入力エリア */
+body.todo-app .todo-col-input {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+/* Addボタン表示エリア */
+body.todo-app .todo-col-button {
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 0;
+}
+
+
+/* ========================================
+	フォーム共通
+   ======================================== */
+/* Title・Statusラベル */
+body.todo-app .todo-form-label {
+    display: inline-block;
+    width: 44px;
+
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 28px;
+
+    vertical-align: top;
+}
+
+/* Title入力欄 */
+body.todo-app .todo-input {
+    width: 212px;
+    height: 28px;
+
+    margin: 0;
+    padding: 4px 8px;
+
+    font-size: 12px;
+    line-height: 18px;
+
+    color: #111;
+    background-color: #fff;
+
+    border: 1px solid #aaa;
+    border-radius: 5px;
+
+    outline: none;
+    box-shadow: none;
+}
+
+/* バリデーションエラーメッセージ */
+body.todo-app .todo-error {
+	display: block !important;
+	    visibility: visible !important;
+	    opacity: 1 !important;
+
+	    width: 212px;
+	    min-height: 12px;
+
+	    margin: 3px 0 0 44px;
+
+	    padding: 0;
+
+	    font-size: 9px !important;
+	    line-height: 12px;
+
+	    color: #ff4b4b !important;
+	    background: transparent;
+
+	    position: static;
+}
+
+/* ========================================
+   Button 共通
+   ======================================== */
+/* 各ボタンの共通スタイル */
+body.todo-app .todo-button {
+    display: block;
+
+    height: 28px;
+    padding: 0;
+
+    font-size: 12px;
+    line-height: 26px;
+
+    background-color: #fff;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+
+/* Todo追加 */
+body.todo-app .todo-button-add {
+    width: 260px;
+
+    color: #1677ff;
+
+    background-color: #fff;
+    border: 1px solid #1677ff;
+}
+
+
+/* Todo追加ボタン（非活性時）*/
+body.todo-app .todo-button-add:disabled {
+	color: #1677ff;
+
+    background-color: #fff;
+	border: 1px solid #1677ff;
+
+    cursor: default;
+}
+
+
+/* ========================================
+   TODO一覧エリア
+   ======================================== */
+   
+/* 位置調整 */
+body.todo-app .todo-section:nth-of-type(2) {
+    margin-top: 0;
+}
+
+
+/* Status選択 */
+body.todo-app .todo-select {
+    width: 212px;
+    height: 28px;
+
+    margin: 0;
+    padding: 3px 8px;
+
+    font-size: 12px;
+
+    color: #111;
+    background-color: #fff;
+
+    border: 1px solid #aaa;
+    border-radius: 5px;
+
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* 完了済みTodo一括削除ボタン */
+body.todo-app .todo-button-delete {
+    width: 150px;
+    height: 28px;
+
+    margin: 16px 0 0 auto;
+
+    color: #ff4b4b;
+    background-color: #fff;
+
+    border: 1px solid #ff4b4b;
+}
+
+
+/* ========================================
+   Todo 一覧
+   ======================================== */
+
+   /* Todo一覧表示エリア */
+body.todo-app #todoList {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+/* Todo1件分の表示 */
+body.todo-app #todoList li {
+    display: flex;
+    align-items: center;
+
+    min-height: 30px;
+
+    margin: 0;
+    padding: 5px 0;
+
+    font-size: 12px;
+
+    border-bottom: 1px solid #eee;
+}
+/* Todo完了チェックボックス */
+body.todo-app #todoList li input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Todoタイトル */
+body.todo-app .todo-title {
+	flex: 1;
+    color: #111;
+    text-decoration: none;
+}
+
+/* 完了したTodoタイトル */
+body.todo-app .todo-title.completed {
+    color: #aaa;
+    text-decoration: line-through;
+}
+
+/* 各TodoのDeleteボタン */
+body.todo-app .todo-item-delete {
+    width: 46px;
+    height: 28px;
+
+    margin-left: auto;
+    padding: 0;
+
+    font-size: 12px;
+    line-height: 26px;
+
+    color: #ff4b4b;
+    background-color: #fff;
+
+    border: 1px solid #ff4b4b;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
